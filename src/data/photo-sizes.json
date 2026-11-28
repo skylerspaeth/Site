@@ -1,1 +1,192 @@
-{}
+{
+  "auto/DSC_0246.jpg": {
+    "width": 6000,
+    "height": 4000,
+    "bytes": 20992427
+  },
+  "auto/DSC_0250.jpg": {
+    "width": 3826,
+    "height": 5739,
+    "bytes": 17658511
+  },
+  "auto/DSC_0313.jpg": {
+    "width": 3975,
+    "height": 5962,
+    "bytes": 30268266
+  },
+  "auto/DSC_0321.jpg": {
+    "width": 5896,
+    "height": 3782,
+    "bytes": 29582474
+  },
+  "auto/DSC_0339.jpg": {
+    "width": 3831,
+    "height": 5746,
+    "bytes": 21711176
+  },
+  "auto/DSC_0475.jpg": {
+    "width": 4000,
+    "height": 6000,
+    "bytes": 30746536
+  },
+  "auto/DSC_0541.jpg": {
+    "width": 3987,
+    "height": 5980,
+    "bytes": 31541736
+  },
+  "auto/DSC_0664.jpg": {
+    "width": 4000,
+    "height": 6000,
+    "bytes": 15030283
+  },
+  "auto/DSC_0740.jpg": {
+    "width": 5792,
+    "height": 3215,
+    "bytes": 7759567
+  },
+  "auto/DSC_0783.jpg": {
+    "width": 4000,
+    "height": 6000,
+    "bytes": 12077878
+  },
+  "auto/DSC_7288.jpg": {
+    "width": 5910,
+    "height": 3940,
+    "bytes": 6489665
+  },
+  "sol/DSC_1168.jpg": {
+    "width": 6000,
+    "height": 4000,
+    "bytes": 19142683
+  },
+  "sol/DSC_1311.jpg": {
+    "width": 6000,
+    "height": 3091,
+    "bytes": 11616423
+  },
+  "sol/DSC_1610.jpg": {
+    "width": 3931,
+    "height": 5897,
+    "bytes": 15618108
+  },
+  "sol/DSC_1619.jpg": {
+    "width": 3800,
+    "height": 5700,
+    "bytes": 16841207
+  },
+  "sol/DSC_1917.jpg": {
+    "width": 4000,
+    "height": 6000,
+    "bytes": 14358152
+  },
+  "sol/DSC_1929.jpg": {
+    "width": 4000,
+    "height": 6000,
+    "bytes": 20736936
+  },
+  "sol/DSC_1976.jpg": {
+    "width": 3848,
+    "height": 5772,
+    "bytes": 18228726
+  },
+  "sol/DSC_1981.jpg": {
+    "width": 6000,
+    "height": 4000,
+    "bytes": 20929563
+  },
+  "sol/DSC_2804.jpg": {
+    "width": 3704,
+    "height": 5385,
+    "bytes": 10574788
+  },
+  "sol/DSC_2866.jpg": {
+    "width": 3812,
+    "height": 5729,
+    "bytes": 12337082
+  },
+  "sol/DSC_3961.jpg": {
+    "width": 5652,
+    "height": 3768,
+    "bytes": 14394360
+  },
+  "sol/DSC_8058.jpg": {
+    "width": 4000,
+    "height": 6000,
+    "bytes": 18844692
+  },
+  "sol/DSC_8065.jpg": {
+    "width": 3935,
+    "height": 5903,
+    "bytes": 16295667
+  },
+  "sol/DSC_8108.jpg": {
+    "width": 6000,
+    "height": 3282,
+    "bytes": 23237837
+  },
+  "nocturnes/DSC_0022.jpg": {
+    "width": 6000,
+    "height": 4000,
+    "bytes": 26343867
+  },
+  "nocturnes/DSC_2938.jpg": {
+    "width": 5685,
+    "height": 3790,
+    "bytes": 15704345
+  },
+  "nocturnes/DSC_5721.jpg": {
+    "width": 6000,
+    "height": 4000,
+    "bytes": 17662558
+  },
+  "nocturnes/DSC_6717.jpg": {
+    "width": 4000,
+    "height": 6000,
+    "bytes": 12757382
+  },
+  "nocturnes/DSC_6737.jpg": {
+    "width": 4000,
+    "height": 6000,
+    "bytes": 12737726
+  },
+  "nocturnes/DSC_6744.jpg": {
+    "width": 4000,
+    "height": 6000,
+    "bytes": 22785073
+  },
+  "nocturnes/DSC_7094.jpg": {
+    "width": 4000,
+    "height": 6000,
+    "bytes": 19409360
+  },
+  "nocturnes/DSC_7145.jpg": {
+    "width": 3529,
+    "height": 5294,
+    "bytes": 12509806
+  },
+  "nocturnes/DSC_7185.jpg": {
+    "width": 4000,
+    "height": 6000,
+    "bytes": 30066768
+  },
+  "nocturnes/DSC_7191.jpg": {
+    "width": 4000,
+    "height": 6000,
+    "bytes": 19620048
+  },
+  "nocturnes/DSC_9993.jpg": {
+    "width": 6000,
+    "height": 4000,
+    "bytes": 24540009
+  },
+  "nocturnes/winter wonderland.jpg": {
+    "width": 2309,
+    "height": 3464,
+    "bytes": 5651524
+  },
+  "nocturnes/DSC_7301.jpg": {
+    "width": 4000,
+    "height": 6000,
+    "bytes": 26414492
+  }
+}
