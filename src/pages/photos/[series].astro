@@ -1,28 +1,47 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { photoSize, photosAvailable, resizedUrl, srcset } from '../../lib/media';
 import { getSeries, placeholder, placeholderRatios } from '../../lib/series';
 
 export async function getStaticPaths() {
   return (await getSeries()).map((s, i) => ({ params: { series: s.id }, props: { s, index: i } }));
 }
 const { s, index } = Astro.props;
-const { title } = s.data;
-const tiles = placeholderRatios.map((r, i) => ({ r: r.split('/').map(Number), i }));
+const { title, photos } = s.data;
+const tiles = photos.length
+  ? photos.map(({ src, caption }, i) => {
+      const path = `${s.id}/${src}`;
+      const { width, height } = photoSize(path);
+      return { r: [width, height], i, path: photosAvailable ? path : undefined, caption };
+    })
+  : placeholderRatios.map((r, i) => ({ r: r.split('/').map(Number), i, path: undefined, caption: undefined }));
 const rows = Array.from({ length: Math.ceil(tiles.length / 3) }, (_, n) => tiles.slice(n * 3, n * 3 + 3));
+// A short last row gets a spacer so its tiles keep a normal size.
+const spacer = (row: typeof tiles) => (3 - row.length) * 1.2;
 ---
 <Layout title={title}>
   <a href="/photos" class="text-sm text-muted hover:text-fg">← All series</a>
   <p class="mt-4 mb-6 text-sm text-muted">{title} · {tiles.length} photos</p>
   <!-- Justified rows of 3: tiles in a row share one height (width grows with aspect ratio), so tops and
-       bottoms line up. A short last row gets a spacer so its tiles keep a normal size. -->
+       bottoms line up. -->
   <div class="flex flex-col gap-3">
-    {rows.map((row) => (
-      <div class="flex gap-3">
-        {row.map(({ r, i }) => (
-          <div class="min-w-0 rounded-2xl" style={`flex: ${r[0] / r[1]} 1 0; aspect-ratio:${r[0]}/${r[1]}; ${placeholder(index, i)}`}></div>
-        ))}
-        {row.length < 3 && <div style={`flex: ${(3 - row.length) * 1.2} 1 0`}></div>}
-      </div>
-    ))}
+    {rows.map((row) => {
+      const total = row.reduce((sum, { r }) => sum + r[0] / r[1], spacer(row));
+      return (
+        <div class="flex gap-3">
+          {row.map(({ r, i, path, caption }) => {
+            const style = `flex: ${r[0] / r[1]} 1 0; aspect-ratio:${r[0]}/${r[1]};`;
+            if (!path) return <div class="min-w-0 rounded-2xl" style={`${style} ${placeholder(index, i)}`}></div>;
+            // The tile's share of the row (the page is at most 72rem wide), so the browser picks a fitting size.
+            const share = r[0] / r[1] / total;
+            const sizes = `(min-width: 72rem) ${Math.ceil(share * 1112)}px, ${Math.ceil(share * 100)}vw`;
+            return (
+              <img src={resizedUrl(path, 'width=800')} srcset={srcset(path, [800, 1600])} sizes={sizes} width={r[0]} height={r[1]} alt={caption ?? ''} title={caption} loading="lazy" decoding="async" class="h-auto min-w-0 rounded-2xl" style={style} />
+            );
+          })}
+          {row.length < 3 && <div style={`flex: ${spacer(row)} 1 0`}></div>}
+        </div>
+      );
+    })}
   </div>
 </Layout>

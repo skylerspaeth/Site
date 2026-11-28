@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "photos": "node scripts/photos.mjs",
     "astro": "astro"
   },
   "dependencies": {
@@ -31,6 +32,8 @@
     "@types/geojson": "^7946.0.16",
     "@types/papaparse": "^5.5.2",
     "@types/topojson-client": "^3.1.5",
-    "topojson-server": "^3.0.1"
+    "sharp": "0.35.5",
+    "topojson-server": "^3.0.1",
+    "wrangler": "4.160.1"
   }
 }
