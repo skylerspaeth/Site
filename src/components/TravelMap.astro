@@ -321,6 +321,9 @@
      column, or less when the window is short: --page-fit is the screen height left for content (global.css). */
   .travel-map .maplibregl-canvas-container { opacity: 0; transition: opacity 0.4s ease-out; }
   .travel-map.map-ready .maplibregl-canvas-container { opacity: 1; }
+  /* A spinner in the middle of the card until then (it shows from the first paint, before the map's script runs). */
+  .travel-map:not(.map-ready)::after { content: ''; position: absolute; inset: 0; margin: auto; width: 2rem; height: 2rem; border-radius: 9999px; border: 3px solid var(--border); border-top-color: var(--muted); pointer-events: none; animation: travel-map-spin 0.8s linear infinite; }
+  @keyframes travel-map-spin { to { transform: rotate(360deg); } }
   .travel-map { aspect-ratio: 3 / 2; width: min(100%, calc(var(--page-fit) * 3 / 2)); }
 
   /* Controls and popups follow the page theme (the zoom icons are dark glyphs, inverted in dark mode). */
