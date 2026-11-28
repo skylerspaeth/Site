@@ -1,15 +1,23 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { series, placeholder } from '../../data/photos.js';
+import { getSeries, placeholder, placeholderRatios } from '../../lib/series';
+
+const series = await getSeries();
 ---
 <Layout title="Photos">
   <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-    {series.map((s, i) => (
-      <a href={`/photos/${s.slug}`} class="group relative block aspect-[4/5] overflow-hidden rounded-2xl" style={placeholder(i, 0)}>
+    {series.map(({ id, data }, i) => (
+      <a href={`/photos/${id}`} class="group relative block aspect-[2/3] overflow-hidden rounded-2xl">
+        <!-- Two stacked covers: on hover (or keyboard focus) the second fades in over the first, under a grey tint. -->
+        {[0, 4].map((shade, layer) => (
+          <div class:list={['absolute inset-0 size-full', layer && 'opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100']} style={placeholder(i, shade)}></div>
+        ))}
+        <div class="absolute inset-0 bg-[#6e6e6e] opacity-0 transition-opacity duration-200 group-hover:opacity-50 group-focus-visible:opacity-50"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent transition-opacity group-hover:opacity-80"></div>
         <div class="absolute inset-x-0 bottom-0 p-4">
-          <h2 class="text-lg font-semibold text-white">{s.title}</h2>
-          <p class="text-sm text-white/70">{s.ratios.length} photos</p>
+          <p class="text-2xl" aria-hidden="true">{data.emoji}</p>
+          <h2 class="text-lg font-semibold text-white">{data.title}</h2>
+          <p class="text-sm text-white/70">{placeholderRatios.length} photos</p>
         </div>
       </a>
     ))}

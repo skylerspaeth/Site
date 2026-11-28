@@ -2,7 +2,7 @@
 
 Next-generation combined travel blog and photography & coding portfolio.
 
-This is a from-scratch rebuild. It is not based on any content or code from the old site, with one exception: the GitHub contributions graph component (see Home).
+This is a from-scratch rebuild. It is not based on any content or code from the old site, with two exceptions: the GitHub contributions graph component (see Home) and the series cover hover tint (see Photo portfolio).
 
 ## Stack
 - Astro + Tailwind CSS. Content is Markdown/MDX.
@@ -48,7 +48,9 @@ This is a from-scratch rebuild. It is not based on any content or code from the 
   - Not built yet: a country-click view beyond the filter (e.g. showing the sheet's trip dates).
 
 ### Photo portfolio
-- Divided into series.
+- Divided into series: Auto, Sol, Nocturnes, Avia, Anthro, Союз. Like posts, each is a folder: `src/content/series/<slug>/index.md` (the URL is `/photos/<slug>`), schema in `src/content.config.ts`. Frontmatter: `title`, `emoji`, `order` (display order).
+- Each series has a cover photo and a second cover that fades in on hover, both shown 4x6 portrait (2:3, cropped to fill) on the Photos page (gradient placeholders until set; a series with no `photos` shows gradient tiles too). Hovering also tints the cover grey (`#6e6e6e` at 50%, 0.2s), an effect reused from the old site at the user's request.
+- Each series has an emoji. It is supplementary data (`emoji`), never part of the name: it sits on its own line on the cover, above the name, at a font size at least as large as the name's.
 - Mosaic layout so that mixed aspect ratios waste no space.
 - Clicking a photo opens fullscreen. Arrow keys move between photos and Escape exits.
 - Optional caption per photo, shown in fullscreen and in image's hover tooltip

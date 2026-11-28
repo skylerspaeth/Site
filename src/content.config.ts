@@ -13,4 +13,14 @@ const posts = defineCollection({
   })
 });
 
-export const collections = { posts };
+// Photo series: one folder each, with an index.md; the URL is the folder name.
+const series = defineCollection({
+  loader: glob({ pattern: '*/index.md', base: './src/content/series' }),
+  schema: z.object({
+    title: z.string(),
+    emoji: z.string(), // not part of the name: shown on its own line
+    order: z.number() // display order on the Photos page
+  })
+});
+
+export const collections = { posts, series };
