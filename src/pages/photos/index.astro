@@ -16,7 +16,7 @@ const series = await getSeries();
           if (path) photoSize(path); // fail the build on a misspelled cover
           // Cropped to the card's shape before downloading, so a landscape cover stays sharp.
           return path && photosAvailable
-            ? <img src={resizedUrl(path, 'width=800,height=1200,fit=cover')} alt="" width="800" height="1200" decoding="async" class:list={classes} />
+            ? <img src={resizedUrl(path, { width: 800, height: 1200, fit: 'cover' })} alt="" width="800" height="1200" decoding="async" class:list={classes} />
             : <div class:list={classes} style={placeholder(i, layer * 4)}></div>;
         })}
         <div class="absolute inset-0 bg-[#6e6e6e] opacity-0 transition-opacity duration-200 group-hover:opacity-50 group-focus-visible:opacity-50"></div>

@@ -3,7 +3,7 @@ export const contributions = {
 };
 
 // Series photos are stored in Cloudflare R2, not in git. These two values are the only place that says where.
-// While baseUrl is empty (R2 not set up yet), `pnpm dev` shows the local files and a built site shows placeholders.
+// While baseUrl is empty (R2 not set up yet), `pnpm dev` shows the local files (resized on the fly) and a built site shows placeholders.
 export const media = {
   baseUrl: "", // the bucket's custom domain, e.g. "https://media.skylerspaeth.com" (no trailing slash)
   bucket: "" // the R2 bucket's name, used by `pnpm photos` to upload
