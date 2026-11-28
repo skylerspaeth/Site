@@ -6,9 +6,15 @@ import 'photoswipe/style.css';
 
 export function openOnClick(gallery: string, children: string, itemData: (item: SlideData) => SlideData) {
   const lightbox = new PhotoSwipeLightbox({ gallery, children, pswpModule: () => import('photoswipe'), zoom: false, // hides the zoom button only; clicking the photo still zooms
+    preload: [1, 1], // load just one neighbour each way, so they take less from the photo on screen
     // Leave a strip under the photo for its caption (only when it has one), so the caption never covers the image.
     paddingFn: (_viewport, item) => ({ top: 0, bottom: item.title ? 56 : 0, left: 0, right: 0 }) });
   lightbox.addFilter('itemData', itemData);
+  // Ask the browser to download the photo on screen ahead of its neighbours (set as each one starts loading).
+  lightbox.on('contentLoadImage', ({ content }) => {
+    const onScreen = content.index === (lightbox.pswp?.currIndex ?? content.index); // no viewer yet: the clicked photo
+    (content.element as HTMLImageElement).fetchPriority = onScreen ? 'high' : 'low';
+  });
   lightbox.on('uiRegister', () => {
     lightbox.pswp!.ui!.registerElement({
       name: 'caption', order: 9, isButton: false, appendTo: 'root', html: '',
@@ -16,4 +22,5 @@ export function openOnClick(gallery: string, children: string, itemData: (item: 
     });
   });
   lightbox.init();
+  return lightbox;
 }

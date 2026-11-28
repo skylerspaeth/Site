@@ -53,5 +53,8 @@ const spacer = (row: typeof tiles) => (3 - row.length) * 1.2;
   import { openOnClick } from '../../lib/lightbox';
 
   // PhotoSwipe reads each photo's sizes from its link; the caption is the tile's tooltip.
-  openOnClick('#gallery', 'a', (item) => ({ ...item, title: item.element!.querySelector('img')!.title }));
+  const viewer = openOnClick('#gallery', 'a', (item) => ({ ...item, title: item.element!.querySelector('img')!.title }));
+  // Until the full photo arrives, show the tile's already-downloaded copy enlarged. PhotoSwipe does this only for the
+  // photo clicked; this covers the ones reached with the arrows too.
+  viewer.addFilter('placeholderSrc', (src, content) => content.data.msrc ?? src);
 </script>
