@@ -188,5 +188,130 @@
     "width": 4000,
     "height": 6000,
     "bytes": 26414492
+  },
+  "avia/DSC_0065.jpg": {
+    "width": 6000,
+    "height": 4000,
+    "bytes": 16529543
+  },
+  "avia/DSC_0262.jpg": {
+    "width": 4000,
+    "height": 6000,
+    "bytes": 13868613
+  },
+  "avia/DSC_0278.jpg": {
+    "width": 4000,
+    "height": 6000,
+    "bytes": 15804355
+  },
+  "avia/DSC_1654.jpg": {
+    "width": 5875,
+    "height": 3917,
+    "bytes": 13890970
+  },
+  "avia/DSC_9200.jpg": {
+    "width": 2284,
+    "height": 3426,
+    "bytes": 7633600
+  },
+  "avia/DSC_9650.jpg": {
+    "width": 4374,
+    "height": 2916,
+    "bytes": 7987463
+  },
+  "avia/DSC_9717.jpg": {
+    "width": 5557,
+    "height": 3705,
+    "bytes": 12952207
+  },
+  "anthro/DSC_2654.jpg": {
+    "width": 6000,
+    "height": 4000,
+    "bytes": 12218931
+  },
+  "anthro/DSC_4456.jpg": {
+    "width": 6000,
+    "height": 4000,
+    "bytes": 17392726
+  },
+  "anthro/DSC_4577.jpg": {
+    "width": 4000,
+    "height": 6000,
+    "bytes": 18722450
+  },
+  "anthro/DSC_5913.jpg": {
+    "width": 4056,
+    "height": 2703,
+    "bytes": 5665838
+  },
+  "anthro/DSC_6551.jpg": {
+    "width": 2620,
+    "height": 3930,
+    "bytes": 9515048
+  },
+  "anthro/DSC_6737.jpg": {
+    "width": 4000,
+    "height": 6000,
+    "bytes": 12737723
+  },
+  "anthro/DSC_7545.jpg": {
+    "width": 4000,
+    "height": 6000,
+    "bytes": 15185298
+  },
+  "anthro/DSC_7574.jpg": {
+    "width": 4889,
+    "height": 3259,
+    "bytes": 6693381
+  },
+  "soyuz/DSC00403.jpg": {
+    "width": 3479,
+    "height": 5218,
+    "bytes": 7926767
+  },
+  "soyuz/DSC00443-Enhanced-NR.jpg": {
+    "width": 3349,
+    "height": 2233,
+    "bytes": 7893372
+  },
+  "soyuz/DSC00574.jpg": {
+    "width": 3883,
+    "height": 5903,
+    "bytes": 10615603
+  },
+  "soyuz/DSC00579.jpg": {
+    "width": 5584,
+    "height": 3723,
+    "bytes": 10666774
+  },
+  "soyuz/DSC00665.jpg": {
+    "width": 4000,
+    "height": 6000,
+    "bytes": 15525238
+  },
+  "soyuz/DSC00679.jpg": {
+    "width": 6000,
+    "height": 4000,
+    "bytes": 19989176
+  },
+  "soyuz/DSC00680.jpg": {
+    "width": 4000,
+    "height": 6000,
+    "bytes": 19949469
+  },
+  "soyuz/DSC00711.jpg": {
+    "width": 3702,
+    "height": 5553,
+    "bytes": 10165167
+  },
+  "soyuz/DSC00762.jpg": {
+    "width": 5919,
+    "height": 3627,
+    "bytes": 12226444
+  },
+  "soyuz/DSC00877.jpg": {
+    "width": 3955,
+    "height": 5932,
+    "bytes": 13666497
   }
 }
