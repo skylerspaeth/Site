@@ -61,5 +61,6 @@ Treat post photos and series photos the same wherever possible (the user's call)
 - Each series has a cover photo and a second cover that fades in on hover, both shown 4x6 portrait (2:3, cropped to fill) on the Photos page (gradient placeholders until set; a series with no `photos` shows gradient tiles too). Hovering also tints the cover grey (`#6e6e6e` at 50%, 0.2s), an effect reused from the old site at the user's request.
 - Each series has an emoji. It is supplementary data (`emoji`), never part of the name: it sits on its own line on the cover, above the name, at a font size at least as large as the name's.
 - Mosaic layout so that mixed aspect ratios waste no space.
+- A series page is headed like the Travel page's selected country (the user's call): a "← Show all series" link with an Esc key hint (Escape goes back unless the viewer is open), then the series' emoji and name in the same sizes. No photo count there: it is only on the Photos page covers, to show a series holds more than one photo.
 - Clicking a photo opens fullscreen (PhotoSwipe, shared with posts in `src/lib/lightbox.ts`). Arrow keys move between photos and Escape exits.
 - Optional caption per photo, shown in fullscreen and in image's hover tooltip
