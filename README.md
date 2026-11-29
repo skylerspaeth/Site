@@ -8,11 +8,13 @@ pnpm dev
 
 The site is served at http://localhost:4321.
 
-## Adding photos to a series
+## Adding photos to a post or series
 
-1. Put the JPEGs in `src/content/series/<series>/` and list them in that folder's `index.md`.
-2. Run `pnpm photos`. It records their dimensions and uploads new ones to Cloudflare R2.
+1. Put the photos (JPEG, PNG or WebP) in the post's or series' folder, `src/content/posts/<slug>/` or `src/content/series/<slug>/`, and use them in that folder's `index.md`.
+2. Run `pnpm photos`. It stops if any photo in a folder isn't used in its `index.md`; otherwise it records their dimensions and uploads new ones to Cloudflare R2.
 3. Commit `index.md` and `src/data/photo-sizes.json`. The photos themselves stay out of git, so keep your own backup.
+
+A post or series with a photo that hasn't been through `pnpm photos` shows an error until you run it.
 
 ## One-time photo hosting setup (Cloudflare)
 

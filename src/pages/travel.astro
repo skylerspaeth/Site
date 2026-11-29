@@ -1,10 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
 import countries from 'world-countries';
-import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import CountryChips from '../components/CountryChips.astro';
 import TravelMap from '../components/TravelMap.astro';
+import { photoPath, photoSize, photosAvailable, resizedUrl } from '../lib/media';
 import { loadVisits } from '../lib/visited-sheet';
 
 // Newest first.
@@ -24,6 +24,13 @@ const terms = (c: (typeof countries)[number]) =>
 const termsOf = (code: string) => terms(countries.find((c) => c.cca2 === code)!);
 const percent = (visitedCount / TOTAL) * 100;
 const when = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+// A post's thumbnail: a square crop of its `photo`, if it has one that can be shown.
+const thumbnail = (post: (typeof posts)[number]) => {
+  if (!post.data.photo) return;
+  const path = photoPath(post, post.data.photo);
+  photoSize(path); // fail the build on a misspelled name
+  if (photosAvailable) return resizedUrl(path, { width: 160, height: 160, fit: 'cover' });
+};
 ---
 <Layout title="Travel" wide>
   <!-- Max width = list (26rem) + gap (1rem) + the map at its largest, so the pair stays centered on wide screens. -->
@@ -64,10 +71,12 @@ const when = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', 
         </div>
         <p data-search-empty hidden class="px-1 text-sm text-muted">Nothing matches your search.</p>
         <p id="country-filter-empty" hidden class="px-1 text-sm text-muted">No blog posts from here yet. Check out another country from the list or map!</p>
-        {posts.map((post, i) => (
+        {posts.map((post, i) => {
+          const src = thumbnail(post);
+          return (
           <a href={`/travel/${post.id}`} data-countries={post.data.countries.join(' ')} data-search={`${post.data.title} ${post.data.countries.map(termsOf).join(' ')}`} class="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-3 transition-colors hover:bg-surface-2">
-            {post.data.photo ? (
-              <Image src={post.data.photo} alt="" width={160} height={160} class="aspect-square size-16 shrink-0 rounded-xl object-cover" />
+            {src ? (
+              <img src={src} alt="" width="160" height="160" loading="lazy" decoding="async" class="aspect-square size-16 shrink-0 rounded-xl object-cover" />
             ) : (
               // No photo yet: a placeholder gradient, like the photo portfolio's.
               <div class="aspect-square size-16 shrink-0 rounded-xl" style={`background: linear-gradient(135deg, hsl(${(i * 70 + 220) % 360} 70% 45%), hsl(${(i * 70 + 280) % 360} 60% 20%))`}></div>
@@ -78,7 +87,8 @@ const when = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', 
               <div class="mt-1.5"><CountryChips codes={post.data.countries} /></div>
             </div>
           </a>
-        ))}
+          );
+        })}
       </div>
       <!-- Picking a country here is the same as clicking it on the map (see the script below). -->
       <!-- A grid with a shared count column (rows are subgrids), so every count pill is as wide as the widest. -->
