@@ -13,4 +13,19 @@ const posts = defineCollection({
   })
 });
 
-export const collections = { posts };
+// Photo series: one folder each, its index.md beside its photos; the URL is the folder name. Photos are named by file
+// name only ('./' optional) and aren't imported: they're served from R2, and `pnpm photos` records their sizes.
+const file = z.string().transform((name) => name.replace(/^\.\//, ''));
+const series = defineCollection({
+  loader: glob({ pattern: '*/index.md', base: './src/content/series' }),
+  schema: z.object({
+    title: z.string(),
+    emoji: z.string(), // not part of the name: shown on its own line
+    order: z.number(), // display order on the Photos page
+    cover: file.optional(),
+    hoverCover: file.optional(), // fades in over the cover on hover
+    photos: z.array(z.object({ src: file, caption: z.string().optional() })).default([])
+  })
+});
+
+export const collections = { posts, series };

@@ -22,26 +22,15 @@ const when = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', y
 </Layout>
 
 <script>
-  import PhotoSwipeLightbox from 'photoswipe/lightbox';
-  import 'photoswipe/style.css';
+  import { openOnClick } from '../../lib/lightbox';
 
-  // Clicking a photo in a post opens it fullscreen; all the post's photos form one gallery (arrows, Esc, swipe).
-  const lightbox = new PhotoSwipeLightbox({ gallery: '.prose', children: 'img', pswpModule: () => import('photoswipe'), zoom: false, // hides the zoom button only; clicking the photo still zooms
-    // Leave a strip under the photo for its caption (only when it has one), so the caption never covers the image.
-    paddingFn: (_viewport, item) => ({ top: 0, bottom: item.title ? 56 : 0, left: 0, right: 0 }) });
-  lightbox.addFilter('itemData', (item) => {
+  // Clicking a photo in a post opens it fullscreen; all the post's photos form one gallery.
+  // The image's Markdown title is its fullscreen caption; the browser also shows it as a hover tooltip.
+  openOnClick('.prose', 'img', (item) => {
     const img = item.element as HTMLImageElement;
     // src is the full-size original (the inline photo loads a smaller srcset size), so right-click save gets everything.
     return { ...item, src: img.src, w: Number(img.getAttribute('width')), h: Number(img.getAttribute('height')), alt: img.alt, title: img.title };
   });
-  // The image's Markdown title is its fullscreen caption (under the photo in the viewer); the browser also shows it as a hover tooltip.
-  lightbox.on('uiRegister', () => {
-    lightbox.pswp!.ui!.registerElement({
-      name: 'caption', order: 9, isButton: false, appendTo: 'root', html: '',
-      onInit: (el, pswp) => pswp.on('change', () => { el.textContent = pswp.currSlide?.data.title ?? ''; }),
-    });
-  });
-  lightbox.init();
 </script>
 
 <script>
