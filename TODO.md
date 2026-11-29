@@ -8,4 +8,4 @@
   - A Route 53 record with several values becomes one Cloudflare record per value.
   - Records pointing at existing services should be DNS only (not proxied).
   - Compare every record, especially email (MX, TXT), before switching nameservers, and keep the Route 53 records until the move is confirmed.
-- [ ] Then follow "One-time photo hosting setup (Cloudflare)" in `README.md`. Until then a deployed build shows placeholders instead of series photos.
+- [ ] Then follow "One-time photo hosting setup (Cloudflare)" in `README.md`. Until then a deployed build shows placeholders instead of post and series photos.

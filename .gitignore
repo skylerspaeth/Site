@@ -23,7 +23,9 @@ pnpm-debug.log*
 # Cloudflare local state
 .wrangler/
 
-# series photos live in R2, not git (see `pnpm photos`)
+# post and series photos live in R2, not git (see `pnpm photos`)
+src/content/posts/*/*
+!src/content/posts/*/*.md
 src/content/series/*/*
 !src/content/series/*/*.md
 

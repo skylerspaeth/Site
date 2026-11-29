@@ -1,11 +1,10 @@
 // The fullscreen photo viewer (PhotoSwipe), shared by posts and series pages: arrows, Esc, swipe, click to zoom.
-// Each gallery child is a photo on the page, or a link around one. The photo's tooltip is its fullscreen caption.
-// `itemData` adds whatever PhotoSwipe can't read from the page by itself.
+// Each gallery child is a photo on the page, or a link around one, carrying the attributes from `viewerData` in
+// media.ts. The photo's tooltip is its fullscreen caption.
 import PhotoSwipeLightbox from 'photoswipe/lightbox';
-import type { SlideData } from 'photoswipe';
 import 'photoswipe/style.css';
 
-export function openOnClick(gallery: string, children: string, itemData: (item: SlideData, img: HTMLImageElement) => SlideData = (item) => item) {
+export function openOnClick(gallery: string, children: string) {
   const lightbox = new PhotoSwipeLightbox({ gallery, children, pswpModule: () => import('photoswipe'), zoom: false, // hides the zoom button only; clicking the photo still zooms
     preload: [1, 1], // load just one neighbour each way, so they take less from the photo on screen
     // Leave a strip under the photo for its caption (only when it has one), so the caption never covers the image.
@@ -15,7 +14,10 @@ export function openOnClick(gallery: string, children: string, itemData: (item: 
     const img = (element.matches('img') ? element : element.querySelector('img')) as HTMLImageElement;
     // msrc is the preview: the copy the page already downloaded, or the smallest one if it hasn't loaded this photo yet.
     const msrc = img.currentSrc || img.srcset.split(' ')[0] || img.src;
-    return { ...itemData(item, img), msrc, alt: img.alt, title: img.title };
+    // PhotoSwipe reads the data attributes from links only, so read them here for a bare photo.
+    const { pswpSrc: src, pswpSrcset: srcset, pswpWidth, pswpHeight } = element.dataset;
+    const width = Number(pswpWidth), height = Number(pswpHeight);
+    return { ...item, src, srcset, width, height, w: width, h: height, msrc, alt: img.alt, title: img.title };
   });
   // Until the full photo arrives, show the preview enlarged. PhotoSwipe does this only for the photo clicked; this
   // covers the ones reached with the arrows too.
