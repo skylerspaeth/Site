@@ -26,11 +26,10 @@ const when = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', y
 
   // Clicking a photo in a post opens it fullscreen; all the post's photos form one gallery.
   // The image's Markdown title is its fullscreen caption; the browser also shows it as a hover tooltip.
-  openOnClick('.prose', 'img', (item) => {
-    const img = item.element as HTMLImageElement;
-    // src is the full-size original (the inline photo loads a smaller srcset size), so right-click save gets everything.
-    return { ...item, src: img.src, w: Number(img.getAttribute('width')), h: Number(img.getAttribute('height')), alt: img.alt, title: img.title };
-  });
+  // The viewer picks from the photo's srcset: a smaller copy on phones, the full size on big screens and when zoomed.
+  openOnClick('.prose', 'img', (item, img) => (
+    { ...item, src: img.src, srcset: img.srcset, w: Number(img.getAttribute('width')), h: Number(img.getAttribute('height')) }
+  ));
 </script>
 
 <script>
