@@ -11,7 +11,7 @@ The site is served at http://localhost:4321.
 ## Adding photos to a post or series
 
 1. Put the photos (JPEG, PNG or WebP) in the post's or series' folder, `src/content/posts/<slug>/` or `src/content/series/<slug>/`, and use them in that folder's `index.md`.
-2. Run `pnpm photos`. It records the dimensions of the photos each `index.md` uses and uploads new ones to Cloudflare R2. Photos that aren't used are skipped, with a warning at the end. Before that, `.jpeg` files are renamed to `.jpg`, and TIFFs (e.g. video frames saved on a Mac) are converted to JPEG and moved to the Trash (this needs macOS). It lists the `index.md` lines you then need to change to the new names.
+2. Run `pnpm photos`. It records the dimensions of the photos each `index.md` uses and uploads new ones to Cloudflare R2. Photos that aren't used are skipped, with a warning at the end. Before that, `.jpeg` files are renamed to `.jpg`, and TIFFs (e.g. video frames saved on a Mac) are converted to JPEG and moved to the Trash (this needs macOS). It lists the `index.md` lines you then need to change to the new names. It exits with an error if an `index.md` names a photo that doesn't exist.
 3. Commit `index.md` and `src/data/photo-sizes.json`. The photos themselves stay out of git, so keep your own backup.
 
 A post or series with a photo that hasn't been through `pnpm photos` shows an error until you run it.

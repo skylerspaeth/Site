@@ -2,7 +2,7 @@
 // any TIFF (macOS's format for video frames, which browsers can't show) into a JPEG, moving the TIFF to the Trash. Then
 // it records the dimensions of each photo that its folder's index.md uses in src/data/photo-sizes.json (commit that:
 // building the site doesn't need the photos) and uploads new or changed originals, untouched, to R2. Unused photos are
-// skipped, with a loud warning.
+// skipped, with a loud warning. A photo that index.md names but that has no file makes the run fail.
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { readdir, readFile, rename, stat, writeFile } from 'node:fs/promises';
@@ -82,20 +82,35 @@ const used = new Set((await Promise.all(folders.map(usedPhotos))).flat());
 
 // An index.md that still uses a renamed or converted photo's old name is left for you to edit; say which lines. The .jpg
 // counts as used, so it is recorded and uploaded now, and nothing needs rerunning after the edit.
-const edits = [];
-for (const name of [...used].filter((file) => !local.includes(file) && file !== jpegName(file) && local.includes(jpegName(file)))) {
-  used.add(jpegName(name));
+// The places in a folder's index.md that name a file, as 'path:line'.
+async function linesNaming(name) {
   const [collection, slug, ...rest] = name.split('/');
   const index = `${root}/${collection}/${slug}/index.md`;
   const file = rest.join('/');
   // The whole file name, as typed or URL-encoded, and not the tail of a longer one (view.tiff isn't hotel-view.tiff).
   const spellings = [file, encodeURI(file)].map((f) => f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
   const exact = new RegExp(`(?<![\\w-])(?:${spellings})(?!\\w)`);
-  (await readFile(index, 'utf8')).split('\n').forEach((line, i) => {
-    if (exact.test(line)) edits.push(`  ${index}:${i + 1}  ${file} -> ${jpegName(file)}`);
-  });
+  return (await readFile(index, 'utf8')).split('\n').flatMap((line, i) => (exact.test(line) ? [`${index}:${i + 1}`] : []));
+}
+
+const edits = [];
+for (const name of [...used].filter((file) => !local.includes(file) && file !== jpegName(file) && local.includes(jpegName(file)))) {
+  used.add(jpegName(name));
+  const file = name.split('/').slice(2).join('/');
+  for (const line of await linesNaming(name)) edits.push(`  ${line}  ${file} -> ${jpegName(file)}`);
 }
 if (edits.length) warn(`these lines still use old file names. The site won't build until you change them:\n${[...new Set(edits)].join('\n')}`);
+
+// A photo that an index.md names but that has no file fails the run (after the other photos are recorded and uploaded).
+const present = new Set(await list());
+const missing = [];
+for (const name of [...used].filter((file) => !present.has(file) && !present.has(jpegName(file)) && !/:/.test(file))) {
+  const file = name.split('/').slice(2).join('/');
+  const lines = await linesNaming(name);
+  missing.push(...(lines.length ? lines : [name]).map((line) => `  ${line}  ${file}`));
+}
+if (missing.length) warn(`these lines name photos that don't exist. Fix the name or add the file:\n${missing.join('\n')}`);
+if (missing.length || edits.length) process.exitCode = 1;
 
 const files = local.filter((file) => used.has(file));
 const unused = local.filter((file) => !used.has(file));
