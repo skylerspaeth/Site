@@ -11,9 +11,10 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 
-// Tells the browser how wide a photo displays (the post column is 42rem = 672px, plus the page's side padding), so it
+// Tells the browser how wide a photo displays (the post column is 42rem = 672px,
+// plus the page's side padding, and 48rem = 768px on screens from 80rem), so it
 // downloads the smallest srcset size that's sharp enough instead of assuming full viewport width.
-const SIZES = '(min-width: 720px) 672px, 100vw';
+const SIZES = '(min-width: 80rem) 768px, (min-width: 720px) 672px, 100vw';
 
 // The attributes of one of the post's photos. The pixel size also goes into CSS variables (--w, --h): a lazy photo has
 // no size until it loads, so the styles use these to size it, and so reserve its space, from the start.
@@ -35,7 +36,7 @@ const html = (post.rendered?.html ?? '').replace(/data-photo="([^"]*)"/g, (_, fi
 const when = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(post.data.date);
 ---
 <Layout title={post.data.title}>
-  <article class="mx-auto max-w-2xl">
+  <article class="mx-auto max-w-2xl xl:max-w-3xl">
     <a href="/travel" class="text-sm text-muted hover:text-fg">← All posts</a>
     <p class="mt-4 text-sm text-muted">{when}</p>
     <h1 class="mt-1 text-3xl font-semibold">{post.data.title}</h1>
