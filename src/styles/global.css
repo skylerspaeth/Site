@@ -137,6 +137,12 @@ html { scroll-behavior: smooth; }
    equal. Two portraits sit side by side at full height; three or more, or landscapes, just come out shorter. */
 .prose p:has(> img + img) { display: flex; justify-content: center; gap: 0.5rem; margin: 2em 0; }
 .prose p:has(> img + img) > img { flex: 0 1 auto; min-width: 0; width: calc((var(--page-fit) - 2rem) * var(--w) / var(--h)); aspect-ratio: calc(var(--w) / var(--h)); height: auto; margin: 0; }
+/* A [[mosaic]] group (src/lib/remark-mosaic-marker.mjs): its rows (and single photos) sit as close as the photos inside a row. */
+.prose .mosaic { margin: 2em 0; }
+.prose .mosaic > :is(p, figure) { margin: 0.5rem 0; }
+.prose .mosaic img { margin-block: 0; } /* Tailwind typography gives every img 2em above and below */
+.prose .mosaic > :first-child { margin-top: 0; }
+.prose .mosaic > :last-child { margin-bottom: 0; }
 /* On small screens a row stacks into full-width photos, so a single portrait may be that wide too. */
 @media (max-width: 640px) { .prose p:has(> img + img) { flex-direction: column; } .prose p:has(> img + img) > img { flex: none; width: 100%; } .prose :is(p > img:only-child, figure img) { --pair: 100%; } }
 

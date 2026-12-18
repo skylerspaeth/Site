@@ -7,12 +7,13 @@ import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypePostPhotos from './src/lib/rehype-post-photos.mjs';
 import remarkTocMarker from './src/lib/remark-toc-marker.mjs';
+import remarkMosaicMarker from './src/lib/remark-mosaic-marker.mjs';
 
 export default defineConfig({
   adapter: cloudflare(),
   markdown: {
     processor: unified({
-    remarkPlugins: [remarkTocMarker],
+    remarkPlugins: [remarkTocMarker, remarkMosaicMarker],
     rehypePlugins: [
       rehypeSlug,
       rehypePostPhotos,
