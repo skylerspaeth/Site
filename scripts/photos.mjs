@@ -73,7 +73,9 @@ async function usedPhotos(folder) {
   const { frontmatter, content } = parseFrontmatter(text);
   const { photo, cover, hoverCover, photos = [] } = frontmatter;
   const { metadata } = await markdown.render(content, { fileURL: pathToFileURL(index) });
-  return [photo, cover, hoverCover, ...photos.map((p) => p.src), ...metadata.localImagePaths]
+  // A post with no `photo` uses its folder's thumb.jpg, if there is one, as its thumbnail.
+  const thumb = folder.startsWith('posts/') && !photo && local.includes(`${folder}/thumb.jpg`) ? 'thumb.jpg' : undefined;
+  return [photo, thumb, cover, hoverCover, ...photos.map((p) => p.src), ...metadata.localImagePaths]
     .filter(Boolean).map((name) => `${folder}/${name.replace(/^\.\//, '')}`);
 }
 // Only the photos on this computer are checked, not what's already in R2.
