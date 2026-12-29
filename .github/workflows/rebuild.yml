@@ -1,11 +1,15 @@
 # The visited-countries Google Sheet is read at build time, so the site must be rebuilt to pick up edits.
-# This rebuilds and deploys every 3 hours (and on demand from the Actions tab).
-# Repo secrets: VITE_COUNTRIES_CSV_URL, VITE_PLACES_CSV_URL, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
-name: Rebuild from sheet
+# This rebuilds and deploys on every push to master, every 3 hours, and on demand from the Actions tab.
+# Repo secrets: VITE_COUNTRIES_CSV_URL, VITE_PLACES_CSV_URL, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID,
+# CONTRIBUTIONS_TOKEN (the Worker's GITHUB_TOKEN; GitHub reserves that name for repo secrets).
+name: Deploy
 on:
+  push:
+    branches: [master]
   schedule:
     - cron: '17 */3 * * *'
   workflow_dispatch:
+concurrency: deploy
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -19,7 +23,10 @@ jobs:
         env:
           VITE_COUNTRIES_CSV_URL: ${{ secrets.VITE_COUNTRIES_CSV_URL }}
           VITE_PLACES_CSV_URL: ${{ secrets.VITE_PLACES_CSV_URL }}
-      - run: pnpm dlx wrangler deploy --config dist/server/wrangler.json
+      - run: |
+          printf 'GITHUB_TOKEN=%s\n' "$CONTRIBUTIONS_TOKEN" > "$RUNNER_TEMP/secrets.env"
+          pnpm exec cf deploy --prebuilt --secrets-file "$RUNNER_TEMP/secrets.env"
         env:
+          CONTRIBUTIONS_TOKEN: ${{ secrets.CONTRIBUTIONS_TOKEN }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

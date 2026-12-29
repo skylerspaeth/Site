@@ -9,7 +9,7 @@ import { isRecorded, photoPath, photoSize, photosAvailable, resizedUrl } from '.
 import { loadVisits } from '../lib/visited-sheet';
 
 // Newest first.
-const posts = (await getCollection('posts')).sort((a, b) => b.data.postedOn.valueOf() - a.data.postedOn.valueOf());
+const posts = (await getCollection('posts', ({ data }) => import.meta.env.DEV || !data.draft)).sort((a, b) => b.data.postedOn.valueOf() - a.data.postedOn.valueOf());
 // Distinct countries from the sheet, out of the 195 recognized countries (193 UN members + 2 observers).
 const TOTAL = 195;
 const visitedCodes = [...new Set((await loadVisits()).map((v) => v.code))];

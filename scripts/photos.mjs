@@ -150,7 +150,7 @@ for (const file of files) {
   const res = await fetch(`${media.baseUrl}/${encodeURI(file)}?check=${Date.now()}`, { method: 'HEAD' });
   if (res.ok && Number(res.headers.get('content-length')) === sizes[file].bytes) continue;
   console.log(`Uploading ${file}`);
-  execFileSync('pnpm', ['exec', 'wrangler', 'r2', 'object', 'put', `${media.bucket}/${file}`,
-    '--remote', '--file', `${root}/${file}`, '--content-type', typeOf(file)], { stdio: 'inherit' });
+  execFileSync('pnpm', ['exec', 'cf', 'r2', 'objects', 'put', file, '--bucket-name', media.bucket,
+    '--file', `${root}/${file}`, '--content-type', typeOf(file)], { stdio: 'inherit' });
 }
 console.log('R2 is up to date.');

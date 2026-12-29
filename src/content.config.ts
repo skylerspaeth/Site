@@ -18,7 +18,8 @@ const posts = defineCollection({
     postedOn: z.coerce.date(), // when the post was published (also the list's sort order)
     // When the trip happened: one month, or [first, last].
     tripMonths: z.union([month.transform((m) => [m, m] as const), z.tuple([month, month])]).optional(),
-    countries: z.array(z.string().length(2))
+    countries: z.array(z.string().length(2)),
+    draft: z.boolean().default(false) // unfinished: shown by `pnpm dev`, left out of builds
   })
 });
 

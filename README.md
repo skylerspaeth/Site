@@ -22,7 +22,7 @@ A post or series with a photo that hasn't been through `pnpm photos` shows an er
 2. Under **Storage & databases > R2 > Overview**, complete the checkout to add R2, then create a bucket.
 3. In the bucket's **Settings > Custom Domains**, add `media.skylerspaeth.com`.
 4. Under **Images > Transformations**, select the domain and turn transformations on.
-5. Run `pnpm exec wrangler login`.
+5. Run `pnpm exec cf auth login`.
 6. Set `media.baseUrl` and `media.bucket` in `src/data/config.js`, then run `pnpm photos`.
 
 R2 is free up to 10 GB, 1 million writes and 10 million reads a month, and bills beyond that. Image transformations on the free plan stop at 5,000 unique ones a month without charging.
