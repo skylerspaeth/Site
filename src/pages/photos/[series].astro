@@ -7,7 +7,7 @@ export async function getStaticPaths() {
   return (await getSeries()).map((s, i) => ({ params: { series: s.id }, props: { s, index: i } }));
 }
 const { s, index } = Astro.props;
-const { title, photos } = s.data;
+const { title, emoji, photos } = s.data;
 const tiles = photos.length
   ? photos.map(({ src, caption }, i) => {
       const path = photoPath(s, src);
@@ -20,8 +20,13 @@ const rows = Array.from({ length: Math.ceil(tiles.length / 3) }, (_, n) => tiles
 const spacer = (row: typeof tiles) => (3 - row.length) * 1.2;
 ---
 <Layout title={title}>
-  <a href="/photos" class="text-sm text-muted hover:text-fg">← All series</a>
-  <p class="mt-4 mb-6 text-sm text-muted">{title} · {tiles.length} photos</p>
+  <!-- Same look as the Travel page's selected-country header (travel.astro). -->
+  <div class="mt-1 mb-4 px-1 text-sm">
+    <a id="all-series" href="/photos" class="inline-flex items-center gap-1 text-muted hover:text-fg">
+      ← Show all series <kbd class="rounded-md border border-line bg-surface-2 px-1.5 py-0.5 font-sans text-[0.6875rem] leading-none">Esc</kbd>
+    </a>
+    <p class="mt-1.5 text-lg font-medium">{emoji} {title}</p>
+  </div>
   <!-- Justified rows of 3: tiles in a row share one height (width grows with aspect ratio), so tops and
        bottoms line up. -->
   <div id="gallery" class="flex flex-col gap-3">
@@ -51,5 +56,9 @@ const spacer = (row: typeof tiles) => (3 - row.length) * 1.2;
 <script>
   import { openOnClick } from '../../lib/lightbox';
 
-  openOnClick('#gallery', 'a');
+  const viewer = openOnClick('#gallery', 'a');
+  // Escape goes back to all series, unless the viewer is open (there it closes the viewer; a held key doesn't carry on).
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !e.repeat && !viewer.pswp) document.getElementById('all-series')!.click();
+  });
 </script>

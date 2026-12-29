@@ -15,7 +15,7 @@ export interface Visit {
 // Build-time: the Google Sheet is the source of truth for visited countries. Publish the tab as CSV
 // (File > Share > Publish to web > Link > the tab > CSV) and put that URL in VITE_COUNTRIES_CSV_URL
 // (Vite only exposes VITE_-prefixed vars at build time; the prerender runs in workerd, where astro:env secrets
-// aren't loaded without a wrangler config). Only this server-side file reads it.
+// aren't reliably available). Only this server-side file reads it.
 //
 // No header row. Columns, in order: Country (ISO alpha-2), Arrival, Departure, TotalDays, TripNumber, Order.
 // Dates look like "9-Jan-2015". The home country row may leave arrival/departure/days blank.

@@ -20,7 +20,8 @@ pnpm-debug.log*
 # macOS-specific files
 .DS_Store
 
-# Cloudflare local state
+# Cloudflare local state and build output
+.cloudflare/
 .wrangler/
 
 # post and series photos live in R2, not git (see `pnpm photos`)

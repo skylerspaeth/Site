@@ -3,12 +3,13 @@ import { getCollection } from 'astro:content';
 import countries from 'world-countries';
 import Layout from '../layouts/Layout.astro';
 import CountryChips from '../components/CountryChips.astro';
+import PostDates from '../components/PostDates.astro';
 import TravelMap from '../components/TravelMap.astro';
-import { photoPath, photoSize, photosAvailable, resizedUrl } from '../lib/media';
+import { isRecorded, photoPath, photoSize, photosAvailable, resizedUrl } from '../lib/media';
 import { loadVisits } from '../lib/visited-sheet';
 
 // Newest first.
-const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const posts = (await getCollection('posts', ({ data }) => import.meta.env.DEV || !data.draft)).sort((a, b) => b.data.postedOn.valueOf() - a.data.postedOn.valueOf());
 // Distinct countries from the sheet, out of the 195 recognized countries (193 UN members + 2 observers).
 const TOTAL = 195;
 const visitedCodes = [...new Set((await loadVisits()).map((v) => v.code))];
@@ -23,11 +24,10 @@ const terms = (c: (typeof countries)[number]) =>
   [c.name.common, c.name.official, ...c.altSpellings, c.cca2, c.cca3, c.cioc, c.demonyms?.eng?.m].filter(Boolean).join(' ');
 const termsOf = (code: string) => terms(countries.find((c) => c.cca2 === code)!);
 const percent = (visitedCount / TOTAL) * 100;
-const when = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-// A post's thumbnail: a square crop of its `photo`, if it has one that can be shown.
+// A post's thumbnail: a square crop of its `photo` (or else its folder's thumb.jpg), if it has one that can be shown.
 const thumbnail = (post: (typeof posts)[number]) => {
-  if (!post.data.photo) return;
-  const path = photoPath(post, post.data.photo);
+  const path = photoPath(post, post.data.photo ?? 'thumb.jpg');
+  if (!post.data.photo && !isRecorded(path)) return;
   photoSize(path); // fail the build on a misspelled name
   if (photosAvailable) return resizedUrl(path, { width: 160, height: 160, fit: 'cover' });
 };
@@ -82,7 +82,7 @@ const thumbnail = (post: (typeof posts)[number]) => {
               <div class="aspect-square size-16 shrink-0 rounded-xl" style={`background: linear-gradient(135deg, hsl(${(i * 70 + 220) % 360} 70% 45%), hsl(${(i * 70 + 280) % 360} 60% 20%))`}></div>
             )}
             <div class="min-w-0">
-              <p class="text-xs text-muted">{when.format(post.data.date)}</p>
+              <p class="text-xs text-muted"><PostDates postedOn={post.data.postedOn} tripMonths={post.data.tripMonths} /></p>
               <h2 class="mt-1 font-medium">{post.data.title}</h2>
               <div class="mt-1.5"><CountryChips codes={post.data.countries} /></div>
             </div>

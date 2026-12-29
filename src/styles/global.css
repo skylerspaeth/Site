@@ -119,25 +119,36 @@ html { scroll-behavior: smooth; }
 
 /* Photos in posts: an image alone in its paragraph is sized below; consecutive images (no blank line between)
    sit in one row at equal height, uncropped (see the row rule below). */
-/* A single photo is centered and normally capped at 24rem tall and at the column width, so wide photos (about 1.75:1,
+/* Wide screens have a wider post column (src/pages/travel/[id].astro), so the cap grows to match. */
+:root { --photo-cap: 24rem; }
+@media (min-width: 80rem) { :root { --photo-cap: 27rem; } }
+/* A single photo is centered and normally capped at 24rem (27rem on wide screens) tall and at the column width, so wide photos (about 1.75:1,
    i.e. 16:9, and wider) fill the width and ordinary ones never dominate the screen. A portrait may grow past that cap
    to the size it would have as one of a pair (half the column wide, --pair). No photo is taller than the usable screen
    height (--tall: --page-fit, the height below the tab bar, minus some breathing room). */
 /* The width is worked out from the photo's pixel size (--w, --h, set in src/pages/travel/[id].astro) rather than left
    to `auto`, so the photo's space is reserved before it loads and the page doesn't jump. It's also never wider than the
    photo's own pixels. */
-.prose :is(p > img:only-child, figure img) { --tall: calc(var(--page-fit) - 2rem); --cap: min(24rem, var(--tall)); --pair: calc(50% - 0.25rem); display: block; width: min(100%, max(var(--cap) * var(--w) / var(--h), var(--pair)), var(--tall) * var(--w) / var(--h), calc(var(--w) * 1px)); max-width: 100%; height: auto; max-height: var(--tall); margin-inline: auto; }
+.prose :is(p > img:only-child, figure > img) { --tall: calc(var(--page-fit) - 2rem); --cap: min(var(--photo-cap), var(--tall)); --pair: calc(50% - 0.25rem); display: block; width: min(100%, max(var(--cap) * var(--w) / var(--h), var(--pair)), var(--tall) * var(--w) / var(--h), calc(var(--w) * 1px)); max-width: 100%; height: auto; max-height: var(--tall); margin-inline: auto; }
 /* Photos marked `|fit` in their alt text get the whole usable height: for a portrait that should be larger still. */
-.prose :is(p > img:only-child, figure img).fit { --cap: var(--tall); }
+.prose :is(p > img:only-child, figure > img).fit { --cap: var(--tall); }
 /* A row never crops: each photo starts at the full usable height (the `fit` height) at its own ratio, and when the row is
    wider than the column they all shrink by the same factor (flex-shrink scales with the starting width), so heights stay
    equal. Two portraits sit side by side at full height; three or more, or landscapes, just come out shorter. */
 .prose p:has(> img + img) { display: flex; justify-content: center; gap: 0.5rem; margin: 2em 0; }
 .prose p:has(> img + img) > img { flex: 0 1 auto; min-width: 0; width: calc((var(--page-fit) - 2rem) * var(--w) / var(--h)); aspect-ratio: calc(var(--w) / var(--h)); height: auto; margin: 0; }
+/* A [[mosaic]] group (src/lib/remark-mosaic-marker.mjs): its rows (and single photos) sit as close as the photos inside a row. */
+.prose .mosaic { margin: 2em 0; }
+.prose .mosaic > :is(p, figure) { margin: 0.5rem 0; }
+.prose .mosaic img { margin-block: 0; } /* Tailwind typography gives every img 2em above and below */
+.prose .mosaic > :first-child { margin-top: 0; }
+.prose .mosaic > :last-child { margin-bottom: 0; }
 /* On small screens a row stacks into full-width photos, so a single portrait may be that wide too. */
-@media (max-width: 640px) { .prose p:has(> img + img) { flex-direction: column; } .prose p:has(> img + img) > img { flex: none; width: 100%; } .prose :is(p > img:only-child, figure img) { --pair: 100%; } }
+@media (max-width: 640px) { .prose p:has(> img + img) { flex-direction: column; } .prose p:has(> img + img) > img { flex: none; width: 100%; } .prose :is(p > img:only-child, figure > img) { --pair: 100%; } }
 
 .prose :is(p, figure) > img[data-pswp-src] { cursor: zoom-in; }
+/* A row under one caption: the figure supplies the outer spacing, not the row inside it. */
+.prose figure.row > p { margin: 0; }
 .prose figcaption { margin-top: 0.6em; font-size: 0.8rem; text-align: center; }
 
 /* Photo viewer caption: in the strip under the photo (the viewer reserves the space), hidden when empty. */

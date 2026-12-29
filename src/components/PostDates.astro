@@ -1,0 +1,10 @@
+---
+// A post's dates on one line, each behind a heavier label: when it was posted and, if set, when the trip was.
+import { formatTrip } from '../lib/trip';
+
+interface Props { postedOn: Date; tripMonths?: readonly [Date, Date] }
+const { postedOn, tripMonths } = Astro.props;
+const posted = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(postedOn);
+---
+<span class="font-semibold">Posted</span> {posted}
+{tripMonths && <Fragment> · <span class="font-semibold">Trip</span> {formatTrip(tripMonths)}</Fragment>}

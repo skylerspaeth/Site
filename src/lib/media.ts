@@ -10,6 +10,9 @@ export const photosAvailable = Boolean(media.baseUrl) || import.meta.env.DEV;
 export const photoPath = (entry: { filePath?: string }, file: string) =>
   entry.filePath!.replace(/^src\/content\//, '').replace(/[^/]+$/, '') + file;
 
+// Whether `pnpm photos` has recorded this photo (builds don't have the files to look for).
+export const isRecorded = (path: string) => path in sizes;
+
 // Dimensions recorded by `pnpm photos`; also catches a misspelled file name.
 export function photoSize(path: string) {
   const size = (sizes as Record<string, { width: number; height: number }>)[path];
